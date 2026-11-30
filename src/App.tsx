@@ -9,6 +9,7 @@ import {
 import { BoardCanvas } from './components/BoardCanvas';
 import { CloseUpModal } from './components/CloseUpModal';
 import { TopRightControls } from './components/LockButton';
+import { MobileComposerSheet } from './components/MobileComposerSheet';
 import { MobileJoinView } from './components/MobileJoinView';
 import { QrOverlay } from './components/QrOverlay';
 import { api } from './lib/api';
@@ -598,7 +599,7 @@ export function App() {
         }}
       />
 
-      {/* Floating Bottom Composer */}
+      {/* Floating Bottom Composer (Desktop when not in presentation mode) */}
       {!settings.presentationMode && (
         <AnswerInputBar
           theme={settings.theme}
@@ -607,6 +608,16 @@ export function App() {
           onSubmit={handleSubmitAnswer}
         />
       )}
+
+      {/* Mobile Floating Pill + Slide-Up Composer (Always accessible on mobile, and for non-admin desktop in presentation mode) */}
+      <MobileComposerSheet
+        theme={settings.theme}
+        isOpen={Boolean(question?.isOpen)}
+        allowQuestionTag={question?.allowQuestionTag ?? true}
+        questionTitle={question?.title}
+        showOnDesktop={settings.presentationMode && !isAdmin}
+        onSubmit={handleSubmitAnswer}
+      />
 
       {/* Click-to-Zoom Close-Up & Spotlight Modal */}
       <CloseUpModal
@@ -662,8 +673,8 @@ export function App() {
 
       {/* Subtle Floating Toast */}
       {toast && (
-        <div className="pointer-events-none fixed top-5 left-1/2 z-[60] -translate-x-1/2 animate-card-rise">
-          <div className="rounded-full bg-slate-900/92 px-4 py-2 text-xs font-medium text-white shadow-xl backdrop-blur-md border border-white/10">
+        <div className="pointer-events-none fixed top-16 sm:top-5 left-1/2 z-[60] -translate-x-1/2 max-w-[90vw] animate-card-rise">
+          <div className="rounded-full bg-slate-900/92 px-4 py-2 text-xs font-medium text-white shadow-xl backdrop-blur-md border border-white/10 text-center">
             {toast}
           </div>
         </div>

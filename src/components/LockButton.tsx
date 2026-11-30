@@ -56,7 +56,10 @@ export function TopRightControls({
     : 'bg-slate-900 text-white hover:bg-slate-800 border-slate-900 shadow-sm';
 
   return (
-    <header className="fixed top-4 right-4 sm:top-5 sm:right-5 z-40 flex items-center gap-1.5 sm:gap-2">
+    <header
+      className="fixed top-3 right-3 sm:top-5 sm:right-5 z-40 flex items-center gap-1.5 sm:gap-2"
+      style={{ top: 'max(0.75rem, env(safe-area-inset-top))' }}
+    >
       {/* Subtle live status & response count */}
       <div
         className={`flex items-center gap-2 sm:gap-2.5 rounded-full border px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors ${pillSurface}`}

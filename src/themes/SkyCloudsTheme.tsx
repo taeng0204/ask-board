@@ -97,41 +97,41 @@ export function SkyCloudsTheme({
       </svg>
 
       <main
-        className={`relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-10 pt-14 sm:pt-16 ${
-          settings.presentationMode ? 'pb-24' : 'pb-44'
+        className={`relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-10 pt-24 sm:pt-18 ${
+          settings.presentationMode ? 'pb-32 sm:pb-24' : 'pb-32 sm:pb-44'
         }`}
       >
         {/* Center Hero Question Nestled Inside a Seamless Fluffy Cloud */}
         <section className="mx-auto w-full max-w-3xl text-center animate-float-hero">
           <div
-            className="relative mx-auto mt-6 pt-9 pb-8 px-8 sm:px-14"
+            className="relative mx-auto mt-4 sm:mt-6 pt-8 sm:pt-9 pb-7 sm:pb-8 px-6 sm:px-14"
             style={{
               filter: 'drop-shadow(0 20px 32px rgba(30, 96, 180, 0.18))',
             }}
           >
             {/* Seamless 100%-opaque cloud puffs merged into one silky cumulus shape */}
             <div
-              className="pointer-events-none absolute inset-0 rounded-[52px] bg-white"
+              className="pointer-events-none absolute inset-0 rounded-[44px] sm:rounded-[52px] bg-white"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -top-9 left-[12%] h-22 w-28 rounded-full bg-white"
+              className="pointer-events-none absolute -top-7 sm:-top-9 left-[10%] sm:left-[12%] h-16 sm:h-22 w-20 sm:w-28 rounded-full bg-white"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -top-13 left-[32%] h-28 w-36 rounded-full bg-white"
+              className="pointer-events-none absolute -top-10 sm:-top-13 left-[32%] h-20 sm:h-28 w-28 sm:w-36 rounded-full bg-white"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -top-10 right-[14%] h-24 w-32 rounded-full bg-white"
+              className="pointer-events-none absolute -top-8 sm:-top-10 right-[12%] sm:right-[14%] h-18 sm:h-24 w-24 sm:w-32 rounded-full bg-white"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute top-1/2 -left-7 -translate-y-1/2 h-24 w-24 rounded-full bg-white"
+              className="pointer-events-none absolute top-1/2 -left-3 sm:-left-7 -translate-y-1/2 h-16 sm:h-24 w-16 sm:w-24 rounded-full bg-white"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute top-1/2 -right-7 -translate-y-1/2 h-24 w-24 rounded-full bg-white"
+              className="pointer-events-none absolute top-1/2 -right-3 sm:-right-7 -translate-y-1/2 h-16 sm:h-24 w-16 sm:w-24 rounded-full bg-white"
               aria-hidden="true"
             />
             {/* Soft pale-sky underside highlight inside the cloud */}

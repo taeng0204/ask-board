@@ -51,8 +51,8 @@ export function WhiteboardTheme({
       </svg>
 
       <main
-        className={`relative z-20 mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 sm:px-10 pt-14 sm:pt-16 ${
-          settings.presentationMode ? 'pb-24' : 'pb-44'
+        className={`relative z-20 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-10 pt-20 sm:pt-16 ${
+          settings.presentationMode ? 'pb-32 sm:pb-24' : 'pb-32 sm:pb-44'
         }`}
       >
         {/* Center Question written on Whiteboard */}
@@ -234,12 +234,12 @@ export function WhiteboardTheme({
         </section>
       </main>
 
-      {/* Bottom Aluminum Marker Tray */}
+      {/* Bottom Aluminum Marker Tray (decorations shown cleanly on desktop/tablet) */}
       <div
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-4 sm:h-5 bg-gradient-to-b from-slate-200 via-slate-300 to-slate-400 shadow-[0_-3px_10px_rgba(15,23,42,0.12)]"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-2.5 sm:h-5 bg-gradient-to-b from-slate-200 via-slate-300 to-slate-400 shadow-[0_-3px_10px_rgba(15,23,42,0.12)]"
         aria-hidden="true"
       >
-        <div className="absolute -top-2 left-8 sm:left-16 flex items-center gap-3">
+        <div className="hidden sm:flex absolute -top-2 left-16 items-center gap-3">
           <div className="flex items-center">
             <div className="h-2.5 w-11 rounded-l-full bg-white border border-slate-300 shadow-xs" />
             <div className="h-2.5 w-4 rounded-r-sm bg-blue-600 shadow-xs" />
@@ -248,13 +248,13 @@ export function WhiteboardTheme({
             <div className="h-2.5 w-11 rounded-l-full bg-white border border-slate-300 shadow-xs" />
             <div className="h-2.5 w-4 rounded-r-sm bg-rose-500 shadow-xs" />
           </div>
-          <div className="hidden sm:flex items-center">
+          <div className="flex items-center">
             <div className="h-2.5 w-11 rounded-l-full bg-white border border-slate-300 shadow-xs" />
             <div className="h-2.5 w-4 rounded-r-sm bg-slate-800 shadow-xs" />
           </div>
         </div>
 
-        <div className="absolute -top-3.5 right-8 sm:right-16 flex flex-col">
+        <div className="hidden sm:flex absolute -top-3.5 right-16 flex-col">
           <div className="h-2.5 w-14 rounded-t-md bg-sky-500 shadow-xs" />
           <div className="h-1.5 w-14 bg-slate-700" />
         </div>

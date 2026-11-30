@@ -110,10 +110,10 @@ export function StarlightTheme({
 
       {/* Crescent Moon */}
       <div
-        className="pointer-events-none fixed top-10 left-8 sm:top-12 sm:left-14 opacity-90"
+        className="pointer-events-none fixed top-3 left-3 sm:top-12 sm:left-14 opacity-90"
         aria-hidden="true"
       >
-        <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+        <svg className="h-10 w-10 sm:h-14 sm:w-14" viewBox="0 0 64 64" fill="none">
           <defs>
             <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.48" />
@@ -149,8 +149,8 @@ export function StarlightTheme({
       </div>
 
       <main
-        className={`relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-10 pt-14 sm:pt-16 ${
-          settings.presentationMode ? 'pb-24' : 'pb-44'
+        className={`relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-10 pt-20 sm:pt-16 ${
+          settings.presentationMode ? 'pb-32 sm:pb-24' : 'pb-32 sm:pb-44'
         }`}
       >
         {/* Center Starlight Question Halo */}

@@ -64,8 +64,12 @@ export function MobileJoinView({
 
   return (
     <div
-      className="min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6"
-      style={{ background: meta.previewBg }}
+      className="min-h-dvh w-full flex flex-col items-center justify-center px-4 py-6 sm:p-6"
+      style={{
+        background: meta.previewBg,
+        paddingTop: 'max(1.5rem, env(safe-area-inset-top))',
+        paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))',
+      }}
     >
       <div className="w-full max-w-md space-y-4">
         {/* Top Question Card */}

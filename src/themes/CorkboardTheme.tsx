@@ -82,8 +82,8 @@ export function CorkboardTheme({
       </svg>
 
       <main
-        className={`relative z-20 mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 sm:px-10 pt-14 sm:pt-16 ${
-          settings.presentationMode ? 'pb-24' : 'pb-44'
+        className={`relative z-20 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-10 pt-20 sm:pt-16 ${
+          settings.presentationMode ? 'pb-32 sm:pb-24' : 'pb-32 sm:pb-44'
         }`}
       >
         {/* Pinned Index Card Question Hero */}

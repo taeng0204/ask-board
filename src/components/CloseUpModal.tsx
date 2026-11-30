@@ -95,7 +95,7 @@ export function CloseUpModal({
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/68 p-4 sm:p-8 backdrop-blur-md"
       onClick={onClose}
     >
-      {/* Left Navigation Arrow */}
+      {/* Left Navigation Arrow (Desktop) */}
       {hasPrev && (
         <button
           type="button"
@@ -104,13 +104,13 @@ export function CloseUpModal({
             onNavigate(allAnswers[currentIndex - 1].id);
           }}
           aria-label="이전 글"
-          className="fixed left-3 sm:left-8 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md hover:bg-white/25 transition cursor-pointer"
+          className="hidden sm:flex fixed left-8 top-1/2 -translate-y-1/2 z-50 h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md hover:bg-white/25 transition cursor-pointer"
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
       )}
 
-      {/* Right Navigation Arrow */}
+      {/* Right Navigation Arrow (Desktop) */}
       {hasNext && (
         <button
           type="button"
@@ -119,16 +119,19 @@ export function CloseUpModal({
             onNavigate(allAnswers[currentIndex + 1].id);
           }}
           aria-label="다음 글"
-          className="fixed right-3 sm:right-8 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md hover:bg-white/25 transition cursor-pointer"
+          className="hidden sm:flex fixed right-8 top-1/2 -translate-y-1/2 z-50 h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md hover:bg-white/25 transition cursor-pointer"
         >
           <ChevronRight className="h-6 w-6" />
         </button>
       )}
 
-      {/* Enlarged Close-Up Card */}
+      {/* Enlarged Close-Up Card Wrapper */}
       <div
-        className={`animate-closeup-zoom relative w-full max-w-2xl rounded-3xl p-7 sm:p-12 transition-all ${cardThemeClasses[theme]}`}
+        className="w-full max-w-2xl flex flex-col items-center gap-3"
         onClick={(e) => e.stopPropagation()}
+      >
+      <div
+        className={`animate-closeup-zoom relative w-full max-h-[78vh] overflow-y-auto rounded-3xl p-6 sm:p-12 transition-all ${cardThemeClasses[theme]}`}
       >
         {/* Top bar: Badges + Close */}
         <div className="flex items-start justify-between gap-3">
@@ -271,6 +274,34 @@ export function CloseUpModal({
             </div>
           )}
         </div>
+      </div>
+
+      {/* Mobile Prev / Next Controls Below Card (Zero Overlap!) */}
+      {(hasPrev || hasNext) && (
+        <div className="flex sm:hidden items-center justify-center gap-3">
+          <button
+            type="button"
+            disabled={!hasPrev}
+            onClick={() => hasPrev && onNavigate(allAnswers[currentIndex - 1].id)}
+            className="inline-flex items-center gap-1 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md disabled:opacity-35 cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            <span>이전</span>
+          </button>
+          <span className="text-xs font-medium text-white/75">
+            {currentIndex + 1} / {allAnswers.length}
+          </span>
+          <button
+            type="button"
+            disabled={!hasNext}
+            onClick={() => hasNext && onNavigate(allAnswers[currentIndex + 1].id)}
+            className="inline-flex items-center gap-1 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md disabled:opacity-35 cursor-pointer"
+          >
+            <span>다음</span>
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      )}
       </div>
     </div>
   );

@@ -80,7 +80,7 @@ export function AnswerInputBar({
 
   if (!isOpen) {
     return (
-      <div className="fixed inset-x-0 bottom-6 z-30 flex justify-center px-4 pointer-events-none">
+      <div className="hidden sm:flex fixed inset-x-0 bottom-6 z-30 justify-center px-4 pointer-events-none">
         <div
           className={`pointer-events-auto rounded-full border px-5 py-2.5 text-sm font-medium backdrop-blur-xl ${dockClass}`}
         >
@@ -93,7 +93,7 @@ export function AnswerInputBar({
   const remaining = MAX_LENGTH - content.length;
 
   return (
-    <div className="fixed inset-x-0 bottom-4 sm:bottom-6 z-30 flex justify-center px-3 sm:px-6 pointer-events-none">
+    <div className="hidden sm:flex fixed inset-x-0 bottom-6 z-30 justify-center px-6 pointer-events-none">
       <form
         onSubmit={handleSubmitForm}
         className={`pointer-events-auto w-full max-w-2xl rounded-2xl border backdrop-blur-xl transition-all ${dockClass}`}

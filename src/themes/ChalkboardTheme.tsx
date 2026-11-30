@@ -87,8 +87,8 @@ export function ChalkboardTheme({
       </svg>
 
       <main
-        className={`relative z-20 mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 sm:px-10 pt-14 sm:pt-16 ${
-          settings.presentationMode ? 'pb-24' : 'pb-44'
+        className={`relative z-20 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-10 pt-20 sm:pt-16 ${
+          settings.presentationMode ? 'pb-32 sm:pb-24' : 'pb-32 sm:pb-44'
         }`}
       >
         {/* Center Hero Question on Chalkboard */}
@@ -261,19 +261,19 @@ export function ChalkboardTheme({
         </section>
       </main>
 
-      {/* Wooden Chalk Ledge with Chalk Sticks & Eraser */}
+      {/* Wooden Chalk Ledge with Chalk Sticks & Eraser (clean slim ledge on mobile) */}
       <div
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-5 sm:h-6 bg-gradient-to-b from-[#8d5c32] via-[#6b4221] to-[#4b2d15] shadow-[0_-4px_14px_rgba(0,0,0,0.45)]"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-3 sm:h-6 bg-gradient-to-b from-[#8d5c32] via-[#6b4221] to-[#4b2d15] shadow-[0_-4px_14px_rgba(0,0,0,0.45)]"
         aria-hidden="true"
       >
-        <div className="absolute -top-2 left-8 sm:left-16 flex items-end gap-2">
+        <div className="hidden sm:flex absolute -top-2 left-16 items-end gap-2">
           <div className="h-2 w-10 rounded-sm bg-[#F8FAF5] shadow-sm -rotate-1" />
           <div className="h-2 w-8 rounded-sm bg-[#FFF3B0] shadow-sm rotate-1" />
           <div className="h-2 w-7 rounded-sm bg-[#FFD6E0] shadow-sm" />
-          <div className="hidden sm:block h-2 w-9 rounded-sm bg-[#BDE0FE] shadow-sm -rotate-1" />
+          <div className="h-2 w-9 rounded-sm bg-[#BDE0FE] shadow-sm -rotate-1" />
         </div>
 
-        <div className="absolute -top-4 right-8 sm:right-16 flex flex-col items-center">
+        <div className="hidden sm:flex absolute -top-4 right-16 flex-col items-center">
           <div className="h-2.5 w-16 rounded-t-md bg-gradient-to-b from-[#d4a373] to-[#b07d4f] shadow" />
           <div className="h-2 w-16 rounded-b-xs bg-[#2b2d42]" />
         </div>
