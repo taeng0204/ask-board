@@ -75,7 +75,7 @@ export function AnswerCardActions({
       </div>
 
       {isAdmin && (
-        <div className="flex items-center gap-0.5 opacity-85 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+        <div className="flex items-center gap-0.5 opacity-75 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
           <button
             type="button"
             title="모든 화면에 스포트라이트"
@@ -106,15 +106,16 @@ export function AnswerCardActions({
           </button>
           <button
             type="button"
-            title="답변 삭제"
+            title="이 글 삭제 (관리자 전용)"
+            aria-label="삭제"
             onClick={(e) => {
               e.stopPropagation();
               onDelete(answer.id);
             }}
             className={`rounded-md p-1 transition-colors cursor-pointer ${
               isDarkTone
-                ? 'text-white/55 hover:text-rose-300 hover:bg-rose-400/15'
-                : 'text-slate-500 hover:text-rose-600 hover:bg-rose-500/10'
+                ? 'text-rose-200/80 hover:text-rose-200 hover:bg-rose-500/25'
+                : 'text-rose-500/80 hover:text-rose-600 hover:bg-rose-500/12'
             }`}
           >
             <Trash2 className="h-3.5 w-3.5" />

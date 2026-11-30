@@ -644,11 +644,14 @@ export function App() {
         onClose={() => setDrawerOpen(false)}
         settings={settings}
         activeQuestion={question}
-        answerCount={answers.length}
+        answers={sortedAnswers}
         storageMode={storageMode}
         shareUrl={shareUrl}
         onShareUrlChange={setShareUrl}
         onSettingsUpdated={setSettings}
+        onDeleteAnswer={(id) => void handleDeleteAnswer(id)}
+        onTogglePinAnswer={(ans) => void handleTogglePin(ans)}
+        onSpotlightAnswer={(id) => void handleSpotlightSync(id)}
         onLoggedOut={() => {
           setIsAdmin(false);
           setDrawerOpen(false);

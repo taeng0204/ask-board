@@ -5,9 +5,11 @@ import {
   Download,
   KeyRound,
   Lock,
+  Maximize2,
   MessageSquarePlus,
   Monitor,
   Palette,
+  Pin,
   QrCode,
   Shield,
   Sparkles,
@@ -18,7 +20,14 @@ import {
 import QRCode from 'qrcode';
 import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
-import type { BoardSettings, CardScale, Question, SortMode, ThemeId } from '../lib/types';
+import type {
+  Answer,
+  BoardSettings,
+  CardScale,
+  Question,
+  SortMode,
+  ThemeId,
+} from '../lib/types';
 import { THEMES } from '../themes';
 
 interface AdminDrawerProps {
@@ -26,11 +35,14 @@ interface AdminDrawerProps {
   onClose: () => void;
   settings: BoardSettings;
   activeQuestion: Question | null;
-  answerCount: number;
+  answers: Answer[];
   storageMode: 'redis' | 'postgres' | 'file';
   shareUrl: string;
   onShareUrlChange: (url: string) => void;
   onSettingsUpdated: (next: BoardSettings) => void;
+  onDeleteAnswer: (id: string) => void;
+  onTogglePinAnswer: (answer: Answer) => void;
+  onSpotlightAnswer: (id: string) => void;
   onLoggedOut: () => void;
   onToast: (message: string) => void;
 }
@@ -42,14 +54,18 @@ export function AdminDrawer({
   onClose,
   settings,
   activeQuestion,
-  answerCount,
+  answers,
   storageMode,
   shareUrl,
   onShareUrlChange,
   onSettingsUpdated,
+  onDeleteAnswer,
+  onTogglePinAnswer,
+  onSpotlightAnswer,
   onLoggedOut,
   onToast,
 }: AdminDrawerProps) {
+  const answerCount = answers.length;
   const [tab, setTab] = useState<AdminTab>('questions');
   const [questions, setQuestions] = useState<Question[]>([]);
   const [loadingQuestions, setLoadingQuestions] = useState(false);
@@ -497,20 +513,98 @@ export function AdminDrawer({
                           </p>
                         </button>
 
-                        {questions.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteQuestion(q)}
-                            title="질문 삭제"
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteQuestion(q)}
+                          title="질문 삭제"
+                          className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
                       </div>
                     );
                   })}
                 </div>
+              </section>
+
+              {/* Individual Submitted Answers / Questions Moderation */}
+              <section className="space-y-2.5 border-t border-slate-100 pt-5">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-bold text-slate-800">
+                    올라온 답변·질문 개별 관리 ({answers.length})
+                  </h3>
+                  <span className="text-[11px] text-slate-400">관리자 전용 삭제</span>
+                </div>
+
+                {answers.length === 0 ? (
+                  <p className="rounded-xl border border-dashed border-slate-200 py-5 text-center text-xs text-slate-400">
+                    아직 올라온 글이 없어요.
+                  </p>
+                ) : (
+                  <div className="space-y-2 max-h-72 overflow-y-auto pr-0.5">
+                    {answers.map((ans) => (
+                      <div
+                        key={ans.id}
+                        className="flex items-start justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-2.5"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+                            <span className="font-semibold text-slate-700">
+                              {ans.author || '익명'}
+                            </span>
+                            {ans.kind === 'question' && (
+                              <span className="rounded bg-sky-100 px-1.5 py-0.2 text-[10px] font-semibold text-sky-700">
+                                질문
+                              </span>
+                            )}
+                            {ans.isPinned && (
+                              <span className="rounded bg-amber-100 px-1.5 py-0.2 text-[10px] font-semibold text-amber-800">
+                                고정
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 text-xs text-slate-800 break-words line-clamp-2">
+                            {ans.content}
+                          </p>
+                        </div>
+
+                        <div className="flex shrink-0 items-center gap-0.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSpotlightAnswer(ans.id);
+                              onClose();
+                            }}
+                            title="크게 확대 공유"
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200/70 hover:text-slate-800 cursor-pointer"
+                          >
+                            <Maximize2 className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onTogglePinAnswer(ans)}
+                            title={ans.isPinned ? '고정 해제' : '고정'}
+                            className={`rounded-lg p-1.5 cursor-pointer ${
+                              ans.isPinned
+                                ? 'text-amber-600 bg-amber-100/70'
+                                : 'text-slate-400 hover:bg-slate-200/70 hover:text-slate-800'
+                            }`}
+                          >
+                            <Pin className={`h-3.5 w-3.5 ${ans.isPinned ? 'fill-current' : ''}`} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onDeleteAnswer(ans.id)}
+                            title="개별 삭제"
+                            className="rounded-lg p-1.5 text-rose-500 hover:bg-rose-100 hover:text-rose-700 cursor-pointer"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </section>
             </>
           )}
