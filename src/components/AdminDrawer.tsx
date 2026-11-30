@@ -119,9 +119,10 @@ export function AdminDrawer({
     if (!open || tab !== 'share' || !joinUrl) return;
     let cancelled = false;
     QRCode.toDataURL(joinUrl, {
-      width: 240,
-      margin: 1,
-      color: { dark: '#0f172a', light: '#ffffff' },
+      width: 360,
+      margin: 4,
+      errorCorrectionLevel: 'M',
+      color: { dark: '#000000', light: '#ffffff' },
     })
       .then((res) => {
         if (!cancelled) setQrPreview(res);
@@ -804,16 +805,17 @@ export function AdminDrawer({
                   <img
                     src={qrPreview}
                     alt="참여 QR 코드"
-                    className="h-48 w-48 rounded-xl bg-white p-2 shadow-sm"
+                    className="h-52 w-52 rounded-xl bg-white p-1.5 shadow-sm"
+                    style={{ imageRendering: 'pixelated' }}
                   />
                 ) : (
-                  <div className="h-48 w-48 animate-pulse rounded-xl bg-slate-200" />
+                  <div className="h-52 w-52 animate-pulse rounded-xl bg-slate-200" />
                 )}
                 <p className="mt-3 text-xs font-bold text-slate-800">
                   스캔하면 모바일 전용 참여 화면으로 바로 열려요
                 </p>
-                <p className="mt-1 text-[11px] text-slate-500">
-                  참여자가 폰에서 질문·답변을 보내면 이 화면에 실시간 이펙트와 함께 공개돼요.
+                <p className="mt-1.5 max-w-full break-all rounded-lg bg-white px-2.5 py-1 text-[11px] font-mono text-slate-600 border border-slate-200/80">
+                  {joinUrl}
                 </p>
               </div>
 
