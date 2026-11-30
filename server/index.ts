@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { buildPublicState, handleApiRequest } from './handler';
-import { realtimeHub } from './realtime';
-import { getActiveQuestion, getBoardSettings, getVersion, listAnswers } from './store';
+import { buildPublicState, handleApiRequest } from './handler.js';
+import { realtimeHub } from './realtime.js';
+import { getActiveQuestion, getBoardSettings, getVersion, listAnswers } from './store.js';
 
 const PORT = Number(process.env.PORT || 3000);
 const DIST_DIR = resolve(process.cwd(), 'dist');

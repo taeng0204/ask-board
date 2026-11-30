@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { getMetaValue, setMetaValue } from './store';
+import { getMetaValue, setMetaValue } from './store.js';
 
 const COOKIE_NAME = 'ask_admin_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days

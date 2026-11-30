@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { handleApiRequest } from '../server/handler';
+import { handleApiRequest } from '../server/handler.js';
 
 function reconstructUrl(req: VercelRequest): string {
   const proto =

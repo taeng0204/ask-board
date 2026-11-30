@@ -5,7 +5,7 @@ import {
   RateLimiter,
   updateAdminPassword,
   verifyAdminPassword,
-} from './auth';
+} from './auth.js';
 import {
   adjustAnswerLikes,
   clearAnswersForQuestion,
@@ -25,8 +25,8 @@ import {
   updateAnswerPin,
   updateBoardSettings,
   updateQuestion,
-} from './store';
-import type { AnswerKind, BoardSettings, PublicBoardState } from './types';
+} from './store.js';
+import type { AnswerKind, BoardSettings, PublicBoardState } from './types.js';
 
 export interface HandlerOptions {
   realtimeMode: 'sse' | 'poll';

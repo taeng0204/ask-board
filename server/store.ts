@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
-import { hashPassword } from './auth';
+import { hashPassword } from './auth.js';
 import type {
   Answer,
   AnswerKind,
@@ -11,8 +11,8 @@ import type {
   Question,
   SortMode,
   ThemeId,
-} from './types';
-import { VALID_CARD_SCALES, VALID_SORT_MODES, VALID_THEMES } from './types';
+} from './types.js';
+import { VALID_CARD_SCALES, VALID_SORT_MODES, VALID_THEMES } from './types.js';
 
 // --- Storage mode detection ---
 const REDIS_URL =
