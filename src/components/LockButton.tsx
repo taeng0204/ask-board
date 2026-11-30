@@ -57,7 +57,7 @@ export function TopRightControls({
 
   return (
     <header
-      className="fixed top-3 right-3 sm:top-5 sm:right-5 z-40 flex items-center gap-1.5 sm:gap-2"
+      className="absolute top-3 right-3 sm:fixed sm:top-5 sm:right-5 z-40 flex items-center gap-1.5 sm:gap-2"
       style={{ top: 'max(0.75rem, env(safe-area-inset-top))' }}
     >
       {/* Subtle live status & response count */}
